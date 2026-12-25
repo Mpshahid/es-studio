@@ -1,0 +1,14 @@
+# Your own keys, settings and work. Never share these.
+keys.local.json*
+settings.local.json*
+live.local.json*
+*.local.json*
+studio.log*
+videos/
+.env*
+
+# Downloaded by "Set up"
+node_modules/
+.venv/
+voices/
+__pycache__/

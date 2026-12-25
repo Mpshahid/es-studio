@@ -1,0 +1,6 @@
+# The narration (Kokoro), the listener that times every word (Whisper) and the sound mix.
+kokoro-onnx==0.6.1
+faster-whisper==1.2.1
+numpy>=2.0
+scipy>=1.14
+soundfile>=0.13

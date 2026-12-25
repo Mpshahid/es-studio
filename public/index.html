@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ES Studio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%230B62E6'/><rect x='3' y='3' width='4' height='4' rx='1' fill='%23FFC21A'/><rect x='9' y='3' width='4' height='4' rx='1' fill='white'/><rect x='3' y='9' width='4' height='4' rx='1' fill='white'/><rect x='9' y='9' width='4' height='4' rx='1' fill='white'/></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head>
+<body>
+<main id="stage">
+  <div id="building"></div>
+  <header class="top">
+    <div><h1>ES Studio</h1><p id="summary"></p></div>
+    <div class="top-acts"><button id="micmute" class="round" data-act="mutemic"></button><button id="spkmute" class="round" data-act="mutespk"></button>
+    <div class="mode" id="mode" role="group" aria-label="Demo or Live"></div><button class="pill" data-act="tour" id="tourbtn"></button><button class="round" data-act="settings" id="gear" title="Settings: API keys and weather" aria-label="Settings"></button>
+    <button id="pause" class="switch" role="switch" data-act="pause" data-key="pause"><span>Office running</span><i></i></button></div>
+  </header>
+  <div id="side"><div id="people"></div></div>
+  <div id="cam" role="group" aria-label="Camera"></div>
+  <p class="sample" id="sample"></p>
+  <aside id="monitor" aria-label="Room monitor" hidden>
+    <header id="mon-head"></header>
+    <div id="mon-body">
+      <section data-pane="live" id="live-pane"></section>
+      <section data-pane="cut" id="cut-pane"></section>
+      <section data-pane="needs" id="needs"></section>
+      <section data-pane="conn"><div id="conn"></div></section>
+      <section data-pane="keys"><div id="keys"></div></section>
+      <section data-pane="videos" id="videos"></section>
+      <section data-pane="cats"><p class="sub">The trend scout only looks inside these. Higher priority means more topics.</p><div id="cats"></div>
+        <form id="addcat"><label for="catname">New category</label><div><input id="catname" maxlength="40" autocomplete="off" placeholder="Space, medicine, money"><button class="btn main">Add</button></div></form></section>
+      <section data-pane="results"><div id="results"></div><h3>Lessons for the team</h3><ul id="lessons" class="an-less"></ul></section>
+      <section data-pane="tokens"><p class="sub">Tokens are what the AI reads and writes. <span id="toknote"></span></p><div id="tokens"></div></section>
+      <section data-pane="talk" id="talk-pane"><div class="talk">
+          <div id="chat" role="log" aria-label="Conversation with the manager" tabindex="0"></div>
+          <div id="plan"></div>
+          <form id="say"><button type="button" id="mic" data-act="mic" aria-pressed="false" aria-label="Talk to the manager"></button><input id="saytext" maxlength="500" autocomplete="off" placeholder="Tell the manager what you need" aria-label="Message to the manager"><button class="round send" aria-label="Send"></button></form>
+          <p id="voicenote" role="status"></p></div>
+        <div class="follows"><h3>What the team follows</h3><div id="team"></div></div></section>
+      <section data-pane="guide"><h3>Instructions from the manager</h3><p class="sub">You only deal with the manager. Say what you want there, and it reaches this desk.</p><div id="guides"></div><div id="askman"></div><div id="house"></div></section>
+      <section data-pane="log"><ol id="log"></ol></section>
+    </div>
+  </aside>
+  <nav id="dock" aria-label="Go to"></nav>
+</main>
+<dialog id="dialog" aria-labelledby="dlg-title"><div id="dlg"></div></dialog>
+<dialog id="tourdlg" aria-labelledby="tourt"><div class="dlg-head"><h2 id="tourt">Office tour</h2><button class="round" data-act="tourclose" aria-label="Close" id="tourx"></button></div>
+<p>Walk through ES Studio behind a guide, who interviews the staff along the way. It takes about seven minutes. Your approvals, instructions and settings stay hidden, so you can show it to anyone.</p><button class="btn main big" data-act="tourgo" data-id="0">Start the tour</button><h3>Or start at one place</h3><div id="tourpick"></div></dialog>
+<div id="walk" hidden><p id="walkhelp"></p><div id="walkpad" aria-hidden="true"><i></i></div><section id="walkbar" aria-label="Walk around"></section></div>
+<div id="tour" hidden><div id="tourfade"></div><section id="tourcard" aria-label="Office tour"></section></div>
+<div id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

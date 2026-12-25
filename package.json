@@ -1,0 +1,21 @@
+{
+  "name": "es-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A 3D office of AI agents that makes educational videos on your own PC",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fontsource/montserrat": "^5.3.0",
+    "puppeteer-core": "^26.0.0",
+    "three": "^0.188.0",
+    "three-film": "npm:three@0.170.0"
+  }
+}
